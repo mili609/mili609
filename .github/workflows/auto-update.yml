@@ -1,0 +1,131 @@
+name: GitHub Profile Auto Update
+
+on:
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-profile:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Update Profile README
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import urllib.request
+          from datetime import datetime, timezone
+
+          username = "mili609"
+
+          url = (
+              f"https://api.github.com/users/{username}/repos"
+              "?sort=updated&per_page=100"
+          )
+
+          request = urllib.request.Request(
+              url,
+              headers={
+                  "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
+                  "Accept": "application/vnd.github+json",
+                  "User-Agent": "GitHub-Profile-Updater"
+              }
+          )
+
+          with urllib.request.urlopen(request) as response:
+              repos = json.load(response)
+
+          repos = [
+              r for r in repos
+              if not r["fork"] and r["name"] != username
+          ]
+
+          repos.sort(
+              key=lambda r: r["pushed_at"] or "",
+              reverse=True
+          )
+
+          lines = [
+              "<!-- AUTO-UPDATE-START -->",
+              "## 🚀 Latest Projects",
+              "",
+              "| Repository | Description | Stars | Last Updated |",
+              "|---|---|---:|---|"
+          ]
+
+          for repo in repos[:5]:
+              name = repo["name"]
+              link = repo["html_url"]
+              desc = (repo["description"] or "Project repository").replace("|", "-")
+              stars = repo["stargazers_count"]
+              updated = (repo["pushed_at"] or "")[:10]
+
+              lines.append(
+                  f"| [{name}]({link}) | {desc} | ⭐ {stars} | {updated} |"
+              )
+
+          lines += [
+              "",
+              "## 📊 GitHub Statistics",
+              "",
+              "![GitHub Stats](https://github-readme-stats.vercel.app/api?username=mili609&show_icons=true&theme=transparent)",
+              "",
+              "## 🔥 Contribution Streak",
+              "",
+              "![GitHub Streak](https://streak-stats.demolab.com?user=mili609&theme=transparent)",
+              "",
+              "## 📈 GitHub Activity",
+              "",
+              "![Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=mili609&theme=github-compact)",
+              "",
+              f"Last refreshed: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}",
+              "",
+              "<!-- AUTO-UPDATE-END -->"
+          ]
+
+          block = "\n".join(lines)
+
+          readme_path = "README.md"
+
+          with open(readme_path, "r", encoding="utf-8") as file:
+              content = file.read()
+
+          start = "<!-- AUTO-UPDATE-START -->"
+          end = "<!-- AUTO-UPDATE-END -->"
+
+          if start in content and end in content:
+              before, remaining = content.split(start, 1)
+              _, after = remaining.split(end, 1)
+              content = before + block + after
+          else:
+              content = content.rstrip() + "\n\n" + block + "\n"
+
+          with open(readme_path, "w", encoding="utf-8") as file:
+              file.write(content)
+
+          print("Profile README updated successfully.")
+          PY
+
+      - name: Commit Changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add README.md
+
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update GitHub profile automatically"
+            git push
+          else
+            echo "No changes to commit."
+          fi
