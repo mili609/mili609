@@ -16,3 +16,30 @@
 [![](https://visitcount.itsvg.in/api?id=mili609&icon=0&color=0)](https://visitcount.itsvg.in)
 
 <!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+
+<!-- AUTO-UPDATE-START -->
+## 🚀 Latest Projects
+
+| Repository | Description | Stars | Last Updated |
+|---|---|---:|---|
+| [deep_cam](https://github.com/mili609/deep_cam) | Project repository | ⭐ 0 | 2026-10-08 |
+| [MNEXIA](https://github.com/mili609/MNEXIA) | Adaptive AI agent with long-term memory, semantic retrieval, and RAG-powered contextual intelligence for personalized interactions. | ⭐ 0 | 2026-09-27 |
+| [loan-approval-mlops](https://github.com/mili609/loan-approval-mlops) | Project repository | ⭐ 0 | 2026-09-21 |
+| [DSA](https://github.com/mili609/DSA) | This repository contains my daily Data Structures and Algorithms practice. I solve and upload at least one DSA problem every day to improve problem-solving skills and coding efficiency. | ⭐ 0 | 2026-08-10 |
+| [ExplainableAI-Credit-Auditor](https://github.com/mili609/ExplainableAI-Credit-Auditor) | Explainable AI based FinTech credit-risk auditing system using Random Forest, SHAP, fairness analysis, and counterfactual explanations. | ⭐ 0 | 2026-08-08 |
+
+## 📊 GitHub Statistics
+
+![GitHub Stats](https://github-readme-stats.vercel.app/api?username=mili609&show_icons=true&theme=transparent)
+
+## 🔥 Contribution Streak
+
+![GitHub Streak](https://streak-stats.demolab.com?user=mili609&theme=transparent)
+
+## 📈 GitHub Activity
+
+![Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=mili609&theme=github-compact)
+
+Last refreshed: 2026-12-04 09:04 UTC
+
+<!-- AUTO-UPDATE-END -->
